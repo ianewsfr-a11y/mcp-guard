@@ -704,4 +704,17 @@ def proxy(lock_file: Path | None, record_file: Path | None, record_bodies: bool,
                                record_bodies, server_name))
 
 
+@cli.command()
+def serve() -> None:
+    """Run mcp-guard as a read-only MCP server over stdio.
+
+    Exposes audit tools (audit_tools_list, audit_client_config) to an MCP
+    client such as Claude Code or Cursor: it analyses tool declarations in
+    place. It starts no server, makes no network call and reads no file.
+    Add it to a client, e.g. command `mcp-guard`, args `["serve"]`.
+    """
+    from .server.app import serve as run_server
+    raise SystemExit(run_server())
+
+
 cli.add_command(journal)
