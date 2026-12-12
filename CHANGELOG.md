@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **New command `mcp-guard serve`: a read-only MCP server over stdio.** It exposes mcp-guard's static audit as MCP tools (`audit_tools_list`, `audit_client_config`, `capability_vocabulary`) so an agent client can audit tool declarations in place. It starts no server, makes no network call and reads no file; its own tools declare `readOnlyHint: true` / `openWorldHint: false`. Add it to a client with command `mcp-guard`, args `["serve"]`.
+- **Claude Code plugin.** `plugins/mcp-guard/` registers that server and ships an `audit-mcp-server` skill; install with `/plugin marketplace add ianewsfr-a11y/mcp-guard` then `/plugin install mcp-guard@mcp-guard-marketplace`. The plugin runs the `mcp-guard` command, so `pip install mcp-guard-audit` is a prerequisite (a plugin cannot install a Python dependency).
 - **New finding `read-only-undermined-by-access` (MEDIUM).** In `--live` mode, a server whose tools declare `readOnlyHint: true` while its launch grants `broad-filesystem-scope` or `privileged-access` is flagged: a read-only tool list a client may auto-approve on is only as strong as the process behind it. The evidence names the read-only tools and the grant. Suppress it with `disable: [read-only-undermined-by-access]`. Static audits (no live annotations) are unaffected. (#25)
 
 ## v0.14.0 (2026-11-13)

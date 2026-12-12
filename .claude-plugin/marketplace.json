@@ -1,0 +1,12 @@
+{
+  "name": "mcp-guard-marketplace",
+  "owner": { "name": "ianewsfr-a11y" },
+  "description": "Marketplace for the mcp-guard audit plugin (a read-only MCP server that audits MCP servers).",
+  "plugins": [
+    {
+      "name": "mcp-guard",
+      "source": "./plugins/mcp-guard",
+      "description": "Audit MCP servers with mcp-guard: tool capabilities, agent-exfiltration-surface and tool-poisoning, as MCP tools."
+    }
+  ]
+}
