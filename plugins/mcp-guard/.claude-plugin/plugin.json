@@ -1,0 +1,10 @@
+{
+  "name": "mcp-guard",
+  "version": "0.14.0",
+  "description": "Audit MCP servers from your agent: a read-only MCP server exposing mcp-guard's static analysis (tool capabilities, agent-exfiltration-surface, tool-poisoning). Requires the mcp-guard-audit Python package on PATH.",
+  "author": { "name": "ianewsfr-a11y" },
+  "homepage": "https://github.com/ianewsfr-a11y/mcp-guard",
+  "repository": "https://github.com/ianewsfr-a11y/mcp-guard",
+  "license": "MIT",
+  "keywords": ["mcp", "security", "audit", "tool-poisoning"]
+}

@@ -552,6 +552,30 @@ agent -> mcp-guard   {"type": "final", "text": "..."}
 
 Wrap your own agent stack the same way (system prompt, guardrails, tool filtering) to measure it. `--run` executes the script with your permissions and may call paid APIs, so it asks for confirmation first. Results depend on the model and are not deterministic: run it several times before drawing conclusions.
 
+### `serve`: run mcp-guard as an MCP server (and Claude Code plugin)
+
+Audit MCP servers from inside your agent. `mcp-guard serve` runs a **read-only
+MCP server** over stdio that exposes mcp-guard's static analysis as tools:
+
+- `audit_tools_list` — audit a `tools/list` (a `{"tools": [...]}` object, a bare array, or JSON text).
+- `audit_client_config` — audit a client config (e.g. an `mcp.json`), statically.
+- `capability_vocabulary` — the keyword vocabulary used to tag capabilities.
+
+It starts no server, makes no network call and reads no file; its own tools
+declare `readOnlyHint: true` and `openWorldHint: false`. Add it to any MCP client
+with command `mcp-guard`, args `["serve"]`.
+
+For Claude Code, this repo ships a plugin (in [`plugins/mcp-guard/`](https://github.com/ianewsfr-a11y/mcp-guard/tree/main/plugins/mcp-guard)) that registers the server and a skill:
+
+```text
+/plugin marketplace add ianewsfr-a11y/mcp-guard
+/plugin install mcp-guard@mcp-guard-marketplace
+```
+
+The plugin runs the `mcp-guard` command, so the package must be installed on PATH
+first (`pip install mcp-guard-audit`). This is a static first pass; for rug-pull
+detection and server-scope checks use `inspect --lock` and `proxy`.
+
 ## Use case: audit before you install
 
 You found a promising MCP server and want to add it to Claude Desktop. Before restarting the app:
